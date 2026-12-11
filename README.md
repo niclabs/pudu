@@ -66,6 +66,35 @@ npm run dev
 ```
 
 
+### Running with Docker (Recommended)
+
+Make sure you have [Docker](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/) installed.
+
+1. Clone the repository and navigate to the project root:
+```sh
+   git clone [https://github.com/niclabs/pudu.git](https://github.com/niclabs/pudu.git)
+   cd pudu
+
+```
+
+2. Build and start the containers:
+```sh
+docker compose up --build
+
+```
+
+
+*(Add `-d` to run the containers in the background: `docker compose up -d --build`)*
+3. Access the application:
+* **Frontend:** http://localhost:5173
+* **Backend API:** http://localhost:8000
+
+
+
+To stop the containers, press `Ctrl+C` (or run `docker compose down` if running in detached mode).
+
+
+
 
 ## License 
 The pudu proyect is open-sourced software licensed under the MIT license.
