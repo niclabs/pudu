@@ -68,29 +68,32 @@ function EditStudyView() {
     return (
       <iframe
         src={url}
-        width="100%"
-        height="100%"
-        style={{ border: "none" }}
         title="PDF Viewer"
+        style={{ width: "100%", height: "100%", border: "none", display: "block" }}
       />
     );
   }
 
+  
+  
   return (
-    <div className="flex flex-row h-full bg-violet-50">
-      <div className="flex-grow overflow-auto h-full">
-        <StudyForm
-          studyid={params.studyid}
-          refreshPdf={() => fetchPDFPath(params.studyid)}
-        />
-      </div>
-      {fileUrl && (
-        <div className=" w-2/4 h-full">
-          <PdfEmbed url={fileUrl} />
+      <div
+        className="flex flex-row w-full overflow-hidden bg-violet-50"
+        style={{ height: "calc(100vh - 64px)" }}
+      >
+        <div className="w-1/2 overflow-y-auto h-full">
+          <StudyForm
+            studyid={params.studyid}
+            refreshPdf={() => fetchPDFPath(params.studyid)}
+          />
         </div>
-      )}
-    </div>
-  );
-}
+        {fileUrl && (
+          <div className="w-1/2 shrink-0 h-full">
+            <PdfEmbed url={fileUrl} />
+          </div>
+        )}
+      </div>
+    );
+}  
 
 export default EditStudyView;
